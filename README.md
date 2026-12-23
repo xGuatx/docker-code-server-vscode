@@ -14,6 +14,11 @@ Run VS Code on any machine and access it from a browser. Perfect for remote deve
 ## Installation
 
 ```bash
+# Create .env and set the passwords (without a password the stack refuses to start)
+cp .env.example .env
+
+# In docker-compose.yml, replace /path/to/code-server/config with your own folder
+
 # Start code-server
 docker-compose up -d
 ```
@@ -110,7 +115,7 @@ docker-compose restart
 ### Permission Issues
 ```bash
 # Fix permissions on volumes
-sudo chown -R $(id -u):$(id -g) ./config
+sudo chown -R 1000:1000 /path/to/code-server/config
 ```
 
 ### Port Already in Use
